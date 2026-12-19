@@ -1,5 +1,7 @@
 # Desktop Blur
 
+[Читать по-русски](#русский)
+
 Desktop Blur is a portable Windows app that blurs your wallpaper while you work. When all windows are minimized or closed and the desktop has been idle for the selected time, the wallpaper becomes sharp and the desktop icons, taskbar, and pointer fade away. They return when you resume activity.
 
 ## Run
@@ -20,3 +22,26 @@ cargo test --locked --features portable
 ```
 
 The build script prints the path to the generated EXE.
+
+## Русский
+
+**Desktop Blur** — портативное приложение для Windows, которое размывает обои во время работы. Когда все окна свёрнуты или закрыты и истекает заданное время бездействия, обои становятся чёткими, а значки рабочего стола, панель задач и курсор плавно исчезают. При возобновлении работы они возвращаются.
+
+### Запуск
+
+1. Скачай **Desktop Blur.exe** из раздела [Релизы](https://github.com/uaaafk/desktop-blur/releases).
+2. Запусти EXE. Нажми левой кнопкой мыши на значок Desktop Blur в трее, чтобы открыть настройки.
+3. Настрой интенсивность размытия и время бездействия. Анимация в настройках показывает эффект на твоих обоях. Чтобы выйти, нажми правой кнопкой мыши на значок в трее и выбери **«Закрыть»**.
+
+Портативная сборка предназначена для 64-битных Windows 10 и 11 и поддерживает один активный монитор. Приложение использует русский язык, если интерфейс Windows на русском. Для остальных языков Windows используется английский. Windows может показать предупреждение при запуске неподписанного EXE.
+
+### Сборка из исходников
+
+Понадобятся Rust с инструментами `x86_64-pc-windows-msvc`, Visual Studio C++ Build Tools и Windows SDK. Открой PowerShell в папке репозитория и выполни команды.
+
+```powershell
+cargo test --locked --features portable
+.\build-portable.ps1
+```
+
+Скрипт сборки выведет путь к готовому EXE.

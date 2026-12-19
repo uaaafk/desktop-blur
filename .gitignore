@@ -1,0 +1,12 @@
+/target/
+/backups/
+/logs/
+/Portable/
+*.exe
+*.res
+*.lnk
+/blur-intensity.txt
+/blur-intensity.txt.previous
+/idle-seconds.txt
+/Start Desktop Blur.cmd
+/Rollback Desktop Blur.cmd

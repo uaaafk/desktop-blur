@@ -1,0 +1,255 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="550" SizeToContent="Height" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowBackground}" Foreground="{DynamicResource MainText}" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14">
+<Window.Resources>
+<SolidColorBrush x:Key="WindowBackground" Color="#202020"/>
+<SolidColorBrush x:Key="MainText" Color="#F4F4F4"/>
+<SolidColorBrush x:Key="CardFill" Color="#282828"/>
+<SolidColorBrush x:Key="CardEdge" Color="#0FFFFFFF"/>
+<SolidColorBrush x:Key="TrackOff" Color="#16FFFFFF"/>
+<SolidColorBrush x:Key="TrackEdge" Color="#87FFFFFF"/>
+<SolidColorBrush x:Key="KnobOff" Color="#E6FFFFFF"/>
+<SolidColorBrush x:Key="KnobOn" Color="#172126"/>
+<SolidColorBrush x:Key="SliderFill" Color="#454545"/>
+<SolidColorBrush x:Key="SliderEdge" Color="#747474"/>
+<SolidColorBrush x:Key="RailOff" Color="#858585"/>
+<SolidColorBrush x:Key="ButtonFill" Color="#303030"/>
+<SolidColorBrush x:Key="ButtonEdge" Color="#33FFFFFF"/>
+<SolidColorBrush x:Key="ButtonHover" Color="#383838"/>
+<SolidColorBrush x:Key="ButtonPressed" Color="#292929"/>
+<SolidColorBrush x:Key="IconStroke" Color="#E1E1E1"/>
+<SolidColorBrush x:Key="SubText" Color="#B8B8B8"/>
+<SolidColorBrush x:Key="InputFill" Color="#202020"/>
+<SolidColorBrush x:Key="InputEdge" Color="#666666"/>
+<SolidColorBrush x:Key="InputError" Color="#FA8072"/>
+<SolidColorBrush x:Key="AcrylicTintBrush" Color="#F21D1D1D"/>
+<SolidColorBrush x:Key="Accent" Color="#4CC2FF"/>
+<Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="{DynamicResource CardFill}"/><Setter Property="BorderBrush" Value="{DynamicResource CardEdge}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="5"/><Setter Property="Padding" Value="16,15"/></Style>
+<Style TargetType="ToggleButton">
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="ToggleButton">
+      <Grid Width="44" Height="28" Background="Transparent">
+        <VisualStateManager.VisualStateGroups>
+        <VisualStateGroup x:Name="CommonStates">
+          <VisualStateGroup.Transitions>
+            <VisualTransition GeneratedDuration="0:0:0.125">
+              <VisualTransition.GeneratedEasingFunction><CubicEase EasingMode="EaseOut"/></VisualTransition.GeneratedEasingFunction>
+            </VisualTransition>
+          </VisualStateGroup.Transitions>
+          <VisualState x:Name="Normal"><Storyboard>
+              <DoubleAnimation Storyboard.TargetName="KnobScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0"/>
+              <DoubleAnimation Storyboard.TargetName="KnobScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0"/>
+              <DoubleAnimation Storyboard.TargetName="SwitchBody" Storyboard.TargetProperty="Opacity" To="1" Duration="0"/>
+          </Storyboard></VisualState>
+          <VisualState x:Name="MouseOver"><Storyboard>
+              <DoubleAnimation Storyboard.TargetName="KnobScale" Storyboard.TargetProperty="ScaleX" To="1.17" Duration="0"/>
+              <DoubleAnimation Storyboard.TargetName="KnobScale" Storyboard.TargetProperty="ScaleY" To="1.17" Duration="0"/>
+              <DoubleAnimation Storyboard.TargetName="SwitchBody" Storyboard.TargetProperty="Opacity" To="0.92" Duration="0"/>
+          </Storyboard></VisualState>
+          <VisualState x:Name="Pressed"><Storyboard>
+              <DoubleAnimation Storyboard.TargetName="KnobScale" Storyboard.TargetProperty="ScaleX" To="1.35" Duration="0"/>
+              <DoubleAnimation Storyboard.TargetName="KnobScale" Storyboard.TargetProperty="ScaleY" To="1.08" Duration="0"/>
+              <DoubleAnimation Storyboard.TargetName="SwitchBody" Storyboard.TargetProperty="Opacity" To="0.77" Duration="0"/>
+          </Storyboard></VisualState>
+          <VisualState x:Name="Disabled"><Storyboard>
+              <DoubleAnimation Storyboard.TargetName="KnobScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0"/>
+              <DoubleAnimation Storyboard.TargetName="KnobScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0"/>
+              <DoubleAnimation Storyboard.TargetName="SwitchBody" Storyboard.TargetProperty="Opacity" To="0.45" Duration="0"/>
+          </Storyboard></VisualState>
+        </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid Name="SwitchBody" Width="40" Height="20">
+          <Rectangle RadiusX="10" RadiusY="10" Fill="{DynamicResource TrackOff}" Stroke="{DynamicResource TrackEdge}"/>
+          <Rectangle Name="ActiveTrack" RadiusX="10" RadiusY="10" Fill="{DynamicResource Accent}" Opacity="0"/>
+          <Grid Width="12" Height="12" HorizontalAlignment="Left" Margin="4,0,0,0">
+            <Grid.RenderTransform><TranslateTransform x:Name="KnobSlide"/></Grid.RenderTransform>
+            <Grid RenderTransformOrigin="0.5,0.5">
+              <Grid.RenderTransform><ScaleTransform x:Name="KnobScale"/></Grid.RenderTransform>
+              <Ellipse Name="Knob" Fill="{DynamicResource KnobOff}"/>
+            </Grid>
+          </Grid>
+        </Grid>
+      </Grid>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsChecked" Value="True">
+          <Setter TargetName="Knob" Property="Fill" Value="{DynamicResource KnobOn}"/>
+          <Trigger.EnterActions>
+            <BeginStoryboard><Storyboard>
+              <DoubleAnimation Storyboard.TargetName="KnobSlide" Storyboard.TargetProperty="X" To="20" Duration="0:0:0.130">
+                <DoubleAnimation.EasingFunction><QuadraticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+              </DoubleAnimation>
+              <DoubleAnimation Storyboard.TargetName="ActiveTrack" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.130"/>
+            </Storyboard></BeginStoryboard>
+          </Trigger.EnterActions>
+          <Trigger.ExitActions>
+            <BeginStoryboard><Storyboard>
+              <DoubleAnimation Storyboard.TargetName="KnobSlide" Storyboard.TargetProperty="X" To="0" Duration="0:0:0.130">
+                <DoubleAnimation.EasingFunction><QuadraticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+              </DoubleAnimation>
+              <DoubleAnimation Storyboard.TargetName="ActiveTrack" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.130"/>
+            </Storyboard></BeginStoryboard>
+          </Trigger.ExitActions>
+        </Trigger>
+      </ControlTemplate.Triggers>
+
+    </ControlTemplate>
+  </Setter.Value></Setter>
+</Style>
+
+<ControlTemplate x:Key="Rail" TargetType="RepeatButton"><Grid Background="Transparent"><Border Height="4" Background="{TemplateBinding Background}" CornerRadius="2"/></Grid></ControlTemplate>
+<Style TargetType="Slider"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider"><Grid Height="32" Background="Transparent"><Track x:Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+<Track.DecreaseRepeatButton><RepeatButton Template="{StaticResource Rail}" Background="{DynamicResource Accent}" Command="Slider.DecreaseLarge" Focusable="False"/></Track.DecreaseRepeatButton>
+<Track.Thumb><Thumb Width="20" Height="20"><Thumb.Template><ControlTemplate TargetType="Thumb">
+<Grid><Ellipse Fill="{DynamicResource SliderFill}" Stroke="{DynamicResource SliderEdge}"/>
+<Ellipse Name="Dot" Width="10" Height="10" Fill="{DynamicResource Accent}" RenderTransformOrigin="0.5,0.5"><Ellipse.RenderTransform><ScaleTransform/></Ellipse.RenderTransform></Ellipse></Grid>
+<ControlTemplate.Triggers>
+<EventTrigger RoutedEvent="Mouse.MouseEnter"><BeginStoryboard><Storyboard>
+<DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.3" Duration="0:0:0.167"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+<DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.3" Duration="0:0:0.167"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+</Storyboard></BeginStoryboard></EventTrigger>
+<EventTrigger RoutedEvent="Mouse.MouseLeave"><BeginStoryboard><Storyboard>
+<DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.167"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+<DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.167"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+</Storyboard></BeginStoryboard></EventTrigger>
+</ControlTemplate.Triggers></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+<Track.IncreaseRepeatButton><RepeatButton Template="{StaticResource Rail}" Background="{DynamicResource RailOff}" Command="Slider.IncreaseLarge" Focusable="False"/></Track.IncreaseRepeatButton></Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="Button"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Name="Face" CornerRadius="5" Background="{DynamicResource ButtonFill}" BorderBrush="{DynamicResource ButtonEdge}" BorderThickness="1" Padding="20,6"><ContentPresenter HorizontalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Background" Value="{DynamicResource ButtonHover}"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="Face" Property="Background" Value="{DynamicResource ButtonPressed}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter><Setter Property="Foreground" Value="{DynamicResource MainText}"/></Style>
+<Style x:Key="SettingIcon" TargetType="Viewbox">
+  <Setter Property="Width" Value="19"/>
+  <Setter Property="Height" Value="19"/>
+  <Setter Property="VerticalAlignment" Value="Center"/>
+  <Setter Property="Margin" Value="0,0,14,0"/>
+  <Setter Property="IsHitTestVisible" Value="False"/>
+</Style>
+<Style x:Key="SettingIconLine" TargetType="Path">
+  <Setter Property="Stroke" Value="{DynamicResource IconStroke}"/>
+  <Setter Property="StrokeThickness" Value="1.4"/>
+  <Setter Property="StrokeStartLineCap" Value="Round"/>
+  <Setter Property="StrokeEndLineCap" Value="Round"/>
+  <Setter Property="StrokeLineJoin" Value="Round"/>
+</Style>
+<Style x:Key="SettingIconAccent" TargetType="Path" BasedOn="{StaticResource SettingIconLine}">
+  <Setter Property="Stroke" Value="{DynamicResource Accent}"/>
+</Style>
+<Style TargetType="ToolTip">
+  <Setter Property="Foreground" Value="{DynamicResource MainText}"/>
+  <Setter Property="Background" Value="{DynamicResource CardFill}"/>
+  <Setter Property="BorderBrush" Value="{DynamicResource CardEdge}"/>
+  <Setter Property="BorderThickness" Value="1"/>
+  <Setter Property="Padding" Value="9,6"/>
+  <Setter Property="Template">
+    <Setter.Value>
+      <ControlTemplate TargetType="ToolTip">
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" CornerRadius="5">
+          <ContentPresenter/>
+        </Border>
+      </ControlTemplate>
+    </Setter.Value>
+  </Setter>
+</Style>
+</Window.Resources>
+<Border Name="AcrylicTint"><StackPanel Margin="20,18,20,16">
+<TextBlock Name="SettingsHeading" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,16"/>
+<Border Name="SettingRow1" Style="{StaticResource Card}" ToolTipService.InitialShowDelay="550" ToolTipService.ShowDuration="8000">
+  <Border.ToolTip><ToolTip><TextBlock MaxWidth="260" TextWrapping="Wrap"/></ToolTip></Border.ToolTip><DockPanel LastChildFill="False">
+<Viewbox Style="{StaticResource SettingIcon}">
+  <Canvas Width="24" Height="24">
+    <Path Style="{StaticResource SettingIconLine}" Data="M8,6 H5 A2,2 0 0 0 3,8 V16 A2,2 0 0 0 5,18 H18"/>
+    <Path Style="{StaticResource SettingIconAccent}" Data="M5,15 L9,11 13,14 17,10"/>
+    <Ellipse Width="2" Height="2" Canvas.Left="17.5" Canvas.Top="5" Fill="{DynamicResource Accent}"/>
+  </Canvas>
+</Viewbox>
+<TextBlock Name="EffectLabel" VerticalAlignment="Center"/>
+<ToggleButton Name="Effect" DockPanel.Dock="Right"/>
+<TextBlock Name="Status" DockPanel.Dock="Right" Width="45" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"/>
+</DockPanel></Border>
+<Border Name="SettingRow2" Style="{StaticResource Card}" Margin="0,4,0,0" ToolTipService.InitialShowDelay="550" ToolTipService.ShowDuration="8000">
+  <Border.ToolTip><ToolTip><TextBlock MaxWidth="260" TextWrapping="Wrap"/></ToolTip></Border.ToolTip><DockPanel LastChildFill="False">
+<Viewbox Style="{StaticResource SettingIcon}">
+  <Canvas Width="24" Height="24">
+    <Path Style="{StaticResource SettingIconLine}" Data="M6,17 V14 M12,17 V9 M18,17 V5"/>
+    <Ellipse Width="2.6" Height="2.6" Canvas.Left="16.7" Canvas.Top="3.7" Fill="{DynamicResource Accent}"/>
+  </Canvas>
+</Viewbox>
+<TextBlock Name="StrengthLabel" VerticalAlignment="Center"/>
+<TextBlock Name="Readout" Width="46" TextAlignment="Right" VerticalAlignment="Center" DockPanel.Dock="Right"/>
+<Slider Name="Strength" DockPanel.Dock="Right" Width="170" Minimum="1" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"/>
+</DockPanel></Border>
+<Border Name="SettingRow3" Style="{StaticResource Card}" Margin="0,4,0,0" ToolTipService.InitialShowDelay="550" ToolTipService.ShowDuration="8000">
+  <Border.ToolTip><ToolTip><TextBlock MaxWidth="260" TextWrapping="Wrap"/></ToolTip></Border.ToolTip><Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+<Viewbox Style="{StaticResource SettingIcon}">
+  <Canvas Width="24" Height="24">
+    <Path Style="{StaticResource SettingIconLine}" Data="M19,8 A8,8 0 1 0 19,16"/>
+    <Path Style="{StaticResource SettingIconAccent}" Data="M12,8 V12 L15,14"/>
+  </Canvas>
+</Viewbox>
+<TextBlock Grid.Column="1" VerticalAlignment="Center" Name="DelayLabel"/>
+<StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"><Border Name="DelayFrame" Background="{DynamicResource InputFill}" CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource InputEdge}" Padding="7,4">
+<TextBox Name="IdleDelay" Width="58" MaxLength="5" TextAlignment="Right" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource MainText}" CaretBrush="{DynamicResource MainText}"/>
+</Border><TextBlock Name="DelayUnit" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel>
+</Grid></Border>
+<Border Name="SettingRow4" Style="{StaticResource Card}" Margin="0,4,0,0" ToolTipService.InitialShowDelay="550" ToolTipService.ShowDuration="8000">
+  <Border.ToolTip><ToolTip><TextBlock MaxWidth="260" TextWrapping="Wrap"/></ToolTip></Border.ToolTip><DockPanel LastChildFill="False">
+<Viewbox Style="{StaticResource SettingIcon}">
+  <Canvas Width="24" Height="24">
+    <Path Style="{StaticResource SettingIconLine}" Data="M11,5 H5 V19 H11"/>
+    <Path Style="{StaticResource SettingIconAccent}" Data="M10,12 H20 M17,9 L20,12 17,15"/>
+  </Canvas>
+</Viewbox>
+<TextBlock Name="AutoStartLabel" VerticalAlignment="Center"/>
+<ToggleButton Name="AutoStart" DockPanel.Dock="Right"/>
+<TextBlock Name="AutoStartStatus" DockPanel.Dock="Right" Width="45" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"/>
+</DockPanel></Border>
+<Border Name="DemoFrame" Style="{StaticResource Card}" Margin="0,10,0,0">
+  <Border.Resources>
+    <Storyboard x:Key="DemoAnimation" RepeatBehavior="Forever" Duration="0:0:5.5">
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DemoActivity" Storyboard.TargetProperty="Opacity">
+        <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1"/>
+        <DiscreteDoubleKeyFrame KeyTime="0:0:1.5" Value="1"/>
+        <EasingDoubleKeyFrame KeyTime="0:0:2.35" Value="0">
+          <EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseInOut"/></EasingDoubleKeyFrame.EasingFunction>
+        </EasingDoubleKeyFrame>
+        <DiscreteDoubleKeyFrame KeyTime="0:0:3.85" Value="0"/>
+        <EasingDoubleKeyFrame KeyTime="0:0:4.7" Value="1">
+          <EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseInOut"/></EasingDoubleKeyFrame.EasingFunction>
+        </EasingDoubleKeyFrame>
+      </DoubleAnimationUsingKeyFrames>
+    </Storyboard>
+  </Border.Resources>
+  <Border Name="DemoViewport" Width="288" Height="160" HorizontalAlignment="Center" CornerRadius="5"
+          BorderBrush="{DynamicResource InputEdge}" BorderThickness="1" Background="{DynamicResource WindowBackground}">
+    <Grid IsHitTestVisible="False">
+      <Grid.Clip><RectangleGeometry Rect="0,0,286,158" RadiusX="4" RadiusY="4"/></Grid.Clip>
+      <Image Name="DemoSharp" Stretch="UniformToFill"/>
+      <Grid Name="DemoActivity">
+        <Image Name="DemoBlurred" Stretch="UniformToFill">
+          <Image.Effect><BlurEffect x:Name="DemoBlur" Radius="6"/></Image.Effect>
+        </Image>
+        <Canvas>
+          <Rectangle Canvas.Left="10" Canvas.Top="10" Width="12" Height="9" RadiusX="2" RadiusY="2" Fill="#F7D16D"/>
+          <Rectangle Canvas.Left="9" Canvas.Top="22" Width="14" Height="2" RadiusX="1" RadiusY="1" Fill="White" Opacity=".78"/>
+          <Rectangle Canvas.Left="11" Canvas.Top="33" Width="10" Height="12" RadiusX="2" RadiusY="2" Fill="#DBEFFB"/>
+          <Rectangle Canvas.Left="9" Canvas.Top="48" Width="14" Height="2" RadiusX="1" RadiusY="1" Fill="White" Opacity=".78"/>
+          <Path Canvas.Left="178" Canvas.Top="81" Fill="#FAFAFA" Stroke="#151515" StrokeThickness="1"
+                Data="M0,0 L0,11 3,8 5,13 7,12 5,7 10,7 Z"/>
+        </Canvas>
+        <Border Height="17" VerticalAlignment="Bottom" Background="#E323272C">
+          <Grid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Rectangle Width="7" Height="7" RadiusX="1" RadiusY="1" Fill="#69BDFA" Margin="0,0,5,0"/>
+              <Rectangle Width="7" Height="7" RadiusX="1" RadiusY="1" Fill="#F7D16D" Margin="0,0,5,0"/>
+              <Ellipse Width="7" Height="7" Fill="#8DD1BA"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,6,0" VerticalAlignment="Center">
+              <Ellipse Width="3" Height="3" Fill="#D9FFFFFF" Margin="0,0,4,0"/>
+              <Rectangle Width="8" Height="2" RadiusX="1" RadiusY="1" Fill="#D9FFFFFF"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+  </Border>
+</Border>
+<TextBlock Name="AppVersion" Margin="0,16,0,0" Foreground="{DynamicResource SubText}" FontSize="12" VerticalAlignment="Center"/>
+</StackPanel></Border></Window>

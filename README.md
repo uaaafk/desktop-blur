@@ -4,6 +4,10 @@
 
 Desktop Blur is a portable Windows app that blurs your wallpaper while you work. When all windows are minimized or closed and the desktop has been idle for the selected time, the wallpaper becomes sharp and the desktop icons, taskbar, and pointer fade away. They return when you resume activity.
 
+## Demo / Демонстрация
+
+https://github.com/user-attachments/assets/892786a6-f30e-4ea6-8a13-33c64621da22
+
 ## Run
 
 1. Download **Desktop Blur.exe** from [Releases](https://github.com/uaaafk/desktop-blur/releases).
